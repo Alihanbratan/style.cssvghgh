@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ky"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Kinetic Curator - Башкы бет</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#fff0ea",
+                    "background": "#f6f6f8",
+                    "surface-container-high": "#e1e2e5",
+                    "on-error": "#ffefef",
+                    "surface-dim": "#d2d4d8",
+                    "surface-container-highest": "#dbdde0",
+                    "primary-fixed": "#8899ff",
+                    "on-surface-variant": "#5a5c5d",
+                    "on-primary-container": "#00156e",
+                    "on-error-container": "#510017",
+                    "on-primary-fixed-variant": "#001b86",
+                    "secondary-dim": "#375361",
+                    "on-primary-fixed": "#000000",
+                    "primary-container": "#8899ff",
+                    "secondary": "#435f6d",
+                    "primary": "#4052b6",
+                    "on-secondary-fixed": "#264350",
+                    "on-tertiary-fixed-variant": "#642600",
+                    "error-container": "#f74b6d",
+                    "surface-tint": "#4052b6",
+                    "on-tertiary-container": "#562000",
+                    "surface": "#f6f6f8",
+                    "surface-container": "#e7e8ea",
+                    "outline-variant": "#acadaf",
+                    "inverse-on-surface": "#9c9d9f",
+                    "on-secondary": "#e4f5ff",
+                    "tertiary-fixed-dim": "#ff7f36",
+                    "on-surface": "#2d2f31",
+                    "error-dim": "#a70138",
+                    "on-secondary-fixed-variant": "#435f6d",
+                    "surface-container-low": "#f0f1f3",
+                    "on-tertiary-fixed": "#2f0e00",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#b41340",
+                    "tertiary-dim": "#883700",
+                    "inverse-surface": "#0c0e10",
+                    "on-secondary-container": "#395663",
+                    "outline": "#757779",
+                    "surface-variant": "#dbdde0",
+                    "surface-bright": "#f6f6f8",
+                    "primary-dim": "#3346a9",
+                    "tertiary-container": "#ff955e",
+                    "primary-fixed-dim": "#7a8cf3",
+                    "tertiary-fixed": "#ff955e",
+                    "on-background": "#2d2f31",
+                    "secondary-container": "#c9e7f7",
+                    "on-primary": "#f3f1ff",
+                    "tertiary": "#9b3f00",
+                    "inverse-primary": "#8596ff",
+                    "secondary-fixed-dim": "#bbd9e9",
+                    "secondary-fixed": "#c9e7f7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #f6f6f8; color: #2d2f31; }
+        .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-nav { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 bg-[#f6f6f8] dark:bg-gray-900">
+<div class="flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-4">
+<button class="text-[#3F51B5] dark:text-[#8899ff] hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="text-xl font-bold text-[#2d2f31] dark:text-gray-100 font-['Plus_Jakarta_Sans'] tracking-tight">The Kinetic Curator</h1>
+</div>
+<div class="flex items-center gap-3">
+<button class="text-[#3F51B5] dark:text-[#8899ff] hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 space-y-8 mt-4">
+<!-- Search Section -->
+<section class="relative">
+<div class="bg-surface-container-high rounded-full px-6 py-4 flex items-center gap-3 transition-all focus-within:bg-surface-container-lowest focus-within:ring-1 focus-within:ring-primary/20">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full font-body text-on-surface placeholder:text-on-surface-variant" placeholder="Товарларды издөө..." type="text"/>
+<span class="material-symbols-outlined text-primary" data-icon="tune">tune</span>
+</div>
+</section>
+<!-- Promotional Banner Carousel (Editorial Style) -->
+<section class="relative overflow-hidden rounded-[2rem] h-[400px] bg-surface-container">
+<div class="absolute inset-0">
+<img alt="Promo Image" class="w-full h-full object-cover" data-alt="Luxury lifestyle product shot of premium red sneakers on a minimalist beige platform with soft editorial lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdgxISzJa-ijpd8UPlgyFi6HWLUo0pKEp6z_pu3CLBX_ayEd3znBMlMCK5YE56JABkF1JVFSuMwApCiaV8Gb1f2F3MfLXLTRgL7xrvLb3aOGIPrKQh1XNz2b9R9pf2k2kS2bDjeVEwSHJ8BxbWOAR_LJZ4ES7MGoHcW_Grm4J95z0H3YZDo73Q5kqKsWpDTtt_lI8Igh59AXS1sLWBodRSJt8gA8TiX7WTo2h3JZeAoiUKvRiOguvBZEClQs0YeS_NMb-ehXcAAA"/>
+<div class="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-transparent"></div>
+</div>
+<div class="relative h-full flex flex-col justify-center px-12 space-y-4">
+<span class="bg-tertiary text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest self-start">Жаңы коллекция</span>
+<h2 class="text-5xl font-headline font-extrabold text-white max-w-lg leading-tight">Стиль жана Кыймыл</h2>
+<p class="text-white/80 font-body max-w-sm">Жазгы сезондун эң мыкты сунуштары. Сапатты жана ыңгайлуулукту тандаңыз.</p>
+<button class="bg-primary text-on-primary w-fit px-8 py-4 rounded-xl font-bold flex items-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+                    Сатып алуу
+                    <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2">
+<div class="w-8 h-1 rounded-full bg-white"></div>
+<div class="w-2 h-1 rounded-full bg-white/40"></div>
+<div class="w-2 h-1 rounded-full bg-white/40"></div>
+</div>
+</section>
+<!-- Categories Horizontal List -->
+<section class="space-y-4">
+<div class="flex justify-between items-end">
+<h3 class="text-2xl font-headline font-bold text-on-surface">Категориялар</h3>
+<button class="text-primary font-bold text-sm">Баарын көрүү</button>
+</div>
+<div class="flex gap-4 overflow-x-auto no-scrollbar pb-4 -mx-6 px-6">
+<div class="flex-none flex flex-col items-center gap-3 group cursor-pointer">
+<div class="w-20 h-20 rounded-full bg-primary-container/20 flex items-center justify-center group-hover:bg-primary-container/40 transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="devices">devices</span>
+</div>
+<span class="font-label text-sm font-semibold">Электроника</span>
+</div>
+<div class="flex-none flex flex-col items-center gap-3 group cursor-pointer">
+<div class="w-20 h-20 rounded-full bg-secondary-container/30 flex items-center justify-center group-hover:bg-secondary-container/50 transition-colors">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="apparel">apparel</span>
+</div>
+<span class="font-label text-sm font-semibold">Кийим-кече</span>
+</div>
+<div class="flex-none flex flex-col items-center gap-3 group cursor-pointer">
+<div class="w-20 h-20 rounded-full bg-tertiary-container/20 flex items-center justify-center group-hover:bg-tertiary-container/40 transition-colors">
+<span class="material-symbols-outlined text-tertiary text-3xl" data-icon="home_appliance">home_iot_device</span>
+</div>
+<span class="font-label text-sm font-semibold">Үй үчүн</span>
+</div>
+<div class="flex-none flex flex-col items-center gap-3 group cursor-pointer">
+<div class="w-20 h-20 rounded-full bg-surface-container-high flex items-center justify-center group-hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-3xl" data-icon="sports_esports">sports_esports</span>
+</div>
+<span class="font-label text-sm font-semibold">Оюндар</span>
+</div>
+<div class="flex-none flex flex-col items-center gap-3 group cursor-pointer">
+<div class="w-20 h-20 rounded-full bg-surface-container-high flex items-center justify-center group-hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-3xl" data-icon="skincare">dermatology</span>
+</div>
+<span class="font-label text-sm font-semibold">Сулуулук</span>
+</div>
+<div class="flex-none flex flex-col items-center gap-3 group cursor-pointer">
+<div class="w-20 h-20 rounded-full bg-surface-container-high flex items-center justify-center group-hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-3xl" data-icon="auto_stories">auto_stories</span>
+</div>
+<span class="font-label text-sm font-semibold">Китептер</span>
+</div>
+</div>
+</section>
+<!-- Recommended Products Grid -->
+<section class="space-y-6">
+<h3 class="text-2xl font-headline font-bold text-on-surface">Сунушталган товарлар</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+<!-- Product Card 1 -->
+<div class="flex flex-col space-y-3 group">
+<div class="relative aspect-[4/5] rounded-[1.5rem] overflow-hidden bg-surface-container-low">
+<img alt="Smart Watch" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Modern minimalist smart watch with white band on a clean light grey background with soft shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSqpDw5jBqLF1d-KuBFVXCV1EusdlqY2_MxY31Seda0NCwJSnTEmT1FRXR33zS8eXTI_luvnkwqxZ0aKxp8wQNgVltarzv5F1GOITAPA1I2gyum93bzalmKTJrbuL5hjrxI5C56TbES57Aqg4q20nmeXlvBJOnCE9qyIceY6ErFw8KIRdt_Gew2oTbPpnfD-L2_ue61gCPJEOig6L9iNce01ACrMEaFEyt4ZKsKo-swnl0D_gf8Zx1S9VJfDkUKvwHnesaffaLiQ"/>
+<button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="px-1 space-y-1">
+<div class="flex items-center gap-1 text-xs font-semibold text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-tertiary" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+                            4.9 (124 сын-пикир)
+                        </div>
+<h4 class="font-headline font-bold text-on-surface leading-tight truncate">Smart Zenith Watch Series 5</h4>
+<div class="flex items-center justify-between">
+<span class="text-lg font-extrabold text-primary">89 900 ₸</span>
+<button class="bg-primary-container/20 text-primary p-2 rounded-lg hover:bg-primary-container/40 transition-colors">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="flex flex-col space-y-3 group">
+<div class="relative aspect-[4/5] rounded-[1.5rem] overflow-hidden bg-surface-container-low">
+<img alt="Headphones" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Professional over-ear wireless headphones in matte black finish on a dark textured background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjaPwNLmsXDyYXqA4mmnUW0br-MubtcN9KpeYhoDdZyo-3tfxZMYYhklRHWPB57UdEGQzTufw87jPdMABQ4hnXZGlw2kg4_uq_xYh4RBCTfv3fxSpb7BUuRYcR6vJmVZMpSsE3NDMEA3qVGWzWmZ25kAOglF2BEkO4qziTeGeAB3tbgmBx2O83BhO2x1p2SNWsB5tDgY9GNzZcTgkEVPX70YffS-_8keynroijYRmyassd3eEq3eIk_vkmyGIHeaxWT3pHL0wc-g"/>
+<button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="px-1 space-y-1">
+<div class="flex items-center gap-1 text-xs font-semibold text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-tertiary" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+                            4.8 (89 сын-пикир)
+                        </div>
+<h4 class="font-headline font-bold text-on-surface leading-tight truncate">Acoustic Pro Max Wireless</h4>
+<div class="flex items-center justify-between">
+<span class="text-lg font-extrabold text-primary">125 000 ₸</span>
+<button class="bg-primary-container/20 text-primary p-2 rounded-lg hover:bg-primary-container/40 transition-colors">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="flex flex-col space-y-3 group">
+<div class="relative aspect-[4/5] rounded-[1.5rem] overflow-hidden bg-surface-container-low">
+<img alt="Perfume" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Luxury glass perfume bottle with golden liquid and dark cap, standing on a reflective surface with dramatic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5acGbZTXunVQXE76O7DA0hTt5wucTP-zJy2irz2j5bv84dR-0WaCe_gc5jRyDrFs-lpAfAw9_l__VEKTzepKWIzLNXDiFmqmsvaEYD_4JNaCKep4y3a2Bwy2480mzx5QeuEV25g_TL-OA-ofKLik-BE1-XT5xXcspKdVzp7mrRk87731kPEjyOc2WQfhgXVAjQbmqn83rEr2paAe_aIH2NHD6BhzfyykCTHDG5kEcyk7plmtGYetdy37ikRQldooMBmNg-0cZpg"/>
+<div class="absolute top-4 left-4 bg-tertiary text-white text-[10px] px-2 py-1 rounded font-bold uppercase">Хит</div>
+<button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="px-1 space-y-1">
+<div class="flex items-center gap-1 text-xs font-semibold text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-tertiary" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+                            5.0 (42 сын-пикир)
+                        </div>
+<h4 class="font-headline font-bold text-on-surface leading-tight truncate">Essence Gold Parfum 100ml</h4>
+<div class="flex items-center justify-between">
+<span class="text-lg font-extrabold text-primary">45 500 ₸</span>
+<button class="bg-primary-container/20 text-primary p-2 rounded-lg hover:bg-primary-container/40 transition-colors">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="flex flex-col space-y-3 group">
+<div class="relative aspect-[4/5] rounded-[1.5rem] overflow-hidden bg-surface-container-low">
+<img alt="Backpack" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Minimalist grey urban backpack on a wooden chair with clean indoor background lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtk3Nv541SA8Dr2iGouJ1d_-OWFTV_9PoXi4E37ptjevH1ins2MVHcSwL3ocLpvWoKCephc1MjZnMrL5kSzUbShm-RbYndBYPcUghGMCqr20Fcn6cN7XwYUp4wCvyukD-8HQxqvGp-GX6gGASyw4qj8WjiFEZ3Qb-G02neCxqVaUoUpfWxj3Uttvg9cWe9Xyx71FCIydJCBpxm0bLInuTUbgAbl33No8tLi7OLnCPpJ4aLhjYC90bDatR_o9cAMsNuTcv4eQMvTQ"/>
+<button class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="px-1 space-y-1">
+<div class="flex items-center gap-1 text-xs font-semibold text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-tertiary" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+                            4.7 (215 сын-пикир)
+                        </div>
+<h4 class="font-headline font-bold text-on-surface leading-tight truncate">Urban Nomad Backpack v2</h4>
+<div class="flex items-center justify-between">
+<span class="text-lg font-extrabold text-primary">32 000 ₸</span>
+<button class="bg-primary-container/20 text-primary p-2 rounded-lg hover:bg-primary-container/40 transition-colors">
+<span class="material-symbols-outlined" data-icon="add_shopping_cart">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Editorial Feature (Bento Style) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8 pb-12">
+<div class="md:col-span-2 bg-secondary-container/30 rounded-[2rem] p-10 flex flex-col justify-between overflow-hidden relative">
+<div class="relative z-10 space-y-4">
+<h3 class="text-3xl font-headline font-extrabold text-secondary max-w-xs">Үй жайлуулугун бирге жараталы</h3>
+<p class="text-secondary/70 font-body max-w-xs">Жаңы интерьер буюмдары менен үйүңүзгө жаңы дем бериңиз.</p>
+<button class="text-secondary font-bold flex items-center gap-2 group">
+                        Сатып алууну баштоо
+                        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<img alt="Interior" class="absolute -right-20 -bottom-10 w-96 h-96 object-contain opacity-80 pointer-events-none" data-alt="Modern bright living room interior with designer furniture and plants in a minimalist kazakh aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD86TFB3zriSN1TPV270fO9vffdHiEL7ioj8j5gHF6GsHWDnNPcSmRsTrDbWr18V8QTlHOo3RV3W6jq8fwjpc-YRb-u2TEE-eWRMBetyXWtAjXmPFLNFkY-hoTd_K22JS5EPlZZ99aG1zTVtiGZfChIbmOK2oRT0QswYf0KPm25nYmfsS24VFGNLm7vH7KglAoTXP_Q9fSbJXPs0aYmEgZspO8I8wrrV4BQ6__HlvfKLMv6szDPxoshUuxQmfkV6NRgdc5TVCSn7g"/>
+</div>
+<div class="bg-tertiary-container/20 rounded-[2rem] p-10 flex flex-col items-center text-center space-y-4">
+<div class="w-16 h-16 rounded-2xl bg-tertiary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-4xl" data-icon="local_shipping">local_shipping</span>
+</div>
+<h4 class="text-xl font-headline font-bold text-on-tertiary-container">Акысыз жеткирүү</h4>
+<p class="text-on-surface-variant text-sm">15 000 ₸ жогору заказдарга бүткүл Кыргызстан боюнча акысыз жеткирүү.</p>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-[#f6f6f8]/80 dark:bg-gray-900/80 backdrop-blur-xl shadow-[0_-4px_24px_rgba(45,47,49,0.05)] rounded-t-[24px]">
+<a class="flex flex-col items-center justify-center bg-[#e7e8ea] dark:bg-gray-800 text-[#3F51B5] dark:text-[#8899ff] rounded-2xl px-4 py-1 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-['Manrope'] text-[10px] font-medium">Башкы</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#2d2f31] dark:text-gray-400 opacity-60 hover:bg-gray-200 dark:hover:bg-gray-700 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-['Manrope'] text-[10px] font-medium">Каталог</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#2d2f31] dark:text-gray-400 opacity-60 hover:bg-gray-200 dark:hover:bg-gray-700 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-['Manrope'] text-[10px] font-medium">Корзина</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#2d2f31] dark:text-gray-400 opacity-60 hover:bg-gray-200 dark:hover:bg-gray-700 active:scale-90 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Manrope'] text-[10px] font-medium">Профиль</span>
+</a>
+</nav>
+<!-- Contextual FAB -->
+<div class="fixed bottom-28 right-6 z-40">
+<button class="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-primary-container text-white shadow-2xl flex items-center justify-center hover:shadow-primary/40 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-3xl" data-icon="chat_bubble">chat_bubble</span>
+</button>
+</div>
+</body></html>
